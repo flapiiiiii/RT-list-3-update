@@ -53,23 +53,77 @@
             background: #f8f9fa;
             border-left: 4px solid #667eea;
             padding: 15px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             border-radius: 5px;
         }
 
         .question {
             font-weight: bold;
             color: #333;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.05em;
         }
 
-        .answer {
-            color: #28a745;
-            font-style: italic;
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 10px;
             padding: 10px;
-            background: #e8f5e9;
-            border-radius: 3px;
-            margin-top: 8px;
+            border-radius: 5px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct-msg {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #28a745;
+        }
+
+        .feedback.incorrect-msg {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #dc3545;
         }
 
         footer {
@@ -78,11 +132,39 @@
             color: #666;
             font-size: 0.9em;
         }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #764ba2;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>RT-list-3 Radio Telephony Training</h1>
+        <h1>RT-list-3 Radio Telephony Training Quiz</h1>
+        <div class="score-display">Score: <span id="score">0</span>/35</div>
+        <button class="reset-btn" onclick="resetQuiz()">Reset Quiz</button>
 
         <!-- SECTION 1 -->
         <div class="section">
@@ -90,42 +172,90 @@
             
             <div class="question-block">
                 <div class="question">1. TGE at Run‑up Bay J, outbound to Western Training Area</div>
-                <div class="answer">Correct answer: B</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 1, 'B')">A) Holding point A4, runway 21L, TGE</div>
+                    <div class="option" onclick="checkAnswer(this, 1, 'B')">B) Holding point B4, runway 21R, TGE</div>
+                    <div class="option" onclick="checkAnswer(this, 1, 'B')">C) Holding point C3, runway 26L, TGE</div>
+                    <div class="option" onclick="checkAnswer(this, 1, 'B')">D) Holding point D5, runway 03R, TGE</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">2. LIE at Run‑up Bay F, outbound to Western Training Area</div>
-                <div class="answer">Correct answer: D</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 2, 'D')">A) Holding point B5, runway 21L, LIE</div>
+                    <div class="option" onclick="checkAnswer(this, 2, 'D')">B) Holding point B3, runway 26L, LIE</div>
+                    <div class="option" onclick="checkAnswer(this, 2, 'D')">C) Holding point C4, runway 03L, LIE</div>
+                    <div class="option" onclick="checkAnswer(this, 2, 'D')">D) Holding point A5, runway 21R, LIE</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">3. YKB returning to FTA apron after landing 21R</div>
-                <div class="answer">Correct answer: Cross undershoots runways 26L and R, FTA apron, YKB</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 3, 'A')">A) Cross undershoots runways 26L and R, FTA apron, YKB</div>
+                    <div class="option" onclick="checkAnswer(this, 3, 'A')">B) Direct to FTA apron, YKB</div>
+                    <div class="option" onclick="checkAnswer(this, 3, 'A')">C) Cross runway 03L, FTA apron, YKB</div>
+                    <div class="option" onclick="checkAnswer(this, 3, 'A')">D) Hold point B4, YKB</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">4. YTV at Run‑up Bay J for circuits</div>
-                <div class="answer">Correct answer: Give way to the Twinstar, holding point F, runway 21L, YTV</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 4, 'A')">A) Give way to the Twinstar, holding point F, runway 21L, YTV</div>
+                    <div class="option" onclick="checkAnswer(this, 4, 'A')">B) Line up holding point B5, runway 26R, YTV</div>
+                    <div class="option" onclick="checkAnswer(this, 4, 'A')">C) Proceed to holding point E4, runway 03R, YTV</div>
+                    <div class="option" onclick="checkAnswer(this, 4, 'A')">D) Continue to parking, YTV</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">5. Where is the traffic YTV must give way to?</div>
-                <div class="answer">Correct answer: A</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 5, 'A')">A) Final</div>
+                    <div class="option" onclick="checkAnswer(this, 5, 'A')">B) Base</div>
+                    <div class="option" onclick="checkAnswer(this, 5, 'A')">C) Downwind</div>
+                    <div class="option" onclick="checkAnswer(this, 5, 'A')">D) Take-off</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">6. USP returning to Southern Apron after landing 21R</div>
-                <div class="answer">Correct answer: B</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 6, 'B')">A) Direct to Southern Apron, USP</div>
+                    <div class="option" onclick="checkAnswer(this, 6, 'B')">B) Cross undershoot runway 26L, cross threshold runway 26R, USP</div>
+                    <div class="option" onclick="checkAnswer(this, 6, 'B')">C) Hold position, USP</div>
+                    <div class="option" onclick="checkAnswer(this, 6, 'B')">D) Cross runway 03L only, USP</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">7. YBU at Run‑up Bay J outbound to Western Training Area</div>
-                <div class="answer">Correct answer: C</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 7, 'C')">A) Proceed directly to Western Training Area, YBU</div>
+                    <div class="option" onclick="checkAnswer(this, 7, 'C')">B) Give way to the Twinstar, holding point B4, YBU</div>
+                    <div class="option" onclick="checkAnswer(this, 7, 'C')">C) Give way to the Grob, enter holding point B5, runway 21R, YBU</div>
+                    <div class="option" onclick="checkAnswer(this, 7, 'C')">D) Hold at taxiway intersection, YBU</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">8. Colour and type of traffic YBU must follow</div>
-                <div class="answer">Correct answer: B</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 8, 'B')">A) Red and white Cessna</div>
+                    <div class="option" onclick="checkAnswer(this, 8, 'B')">B) Yellow and white Grob</div>
+                    <div class="option" onclick="checkAnswer(this, 8, 'B')">C) Blue and white Piper</div>
+                    <div class="option" onclick="checkAnswer(this, 8, 'B')">D) Green and white Diamond</div>
+                </div>
+                <div class="feedback"></div>
             </div>
         </div>
 
@@ -135,47 +265,101 @@
             
             <div class="question-block">
                 <div class="question">9. YTC at 03R hold point</div>
-                <div class="answer">Correct answer: A</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 9, 'A')">A) Cleared for take‑off, runway 03R, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 9, 'A')">B) Hold position, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 9, 'A')">C) Continue taxiing, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 9, 'A')">D) Standby, YTC</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">10. What is the traffic?</div>
-                <div class="answer">Correct answer: B</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 10, 'B')">A) A Piper</div>
+                    <div class="option" onclick="checkAnswer(this, 10, 'B')">B) A Cessna</div>
+                    <div class="option" onclick="checkAnswer(this, 10, 'B')">C) A Tobago</div>
+                    <div class="option" onclick="checkAnswer(this, 10, 'B')">D) A Diamond</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">11. Where is the traffic?</div>
-                <div class="answer">Correct answer: B</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 11, 'B')">A) On final</div>
+                    <div class="option" onclick="checkAnswer(this, 11, 'B')">B) Just airborne</div>
+                    <div class="option" onclick="checkAnswer(this, 11, 'B')">C) On downwind</div>
+                    <div class="option" onclick="checkAnswer(this, 11, 'B')">D) On base</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">12. Traffic's intention</div>
-                <div class="answer">Correct answer: B</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 12, 'B')">A) Full stop</div>
+                    <div class="option" onclick="checkAnswer(this, 12, 'B')">B) Touch and go</div>
+                    <div class="option" onclick="checkAnswer(this, 12, 'B')">C) Go around</div>
+                    <div class="option" onclick="checkAnswer(this, 12, 'B')">D) Training area</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">13. TGN at 03L hold point</div>
-                <div class="answer">Correct answer: D</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 13, 'D')">A) Cleared for take-off, runway 03L, TGN</div>
+                    <div class="option" onclick="checkAnswer(this, 13, 'D')">B) Hold position, TGN</div>
+                    <div class="option" onclick="checkAnswer(this, 13, 'D')">C) Continue taxiing, TGN</div>
+                    <div class="option" onclick="checkAnswer(this, 13, 'D')">D) Lining up behind the Cessna, TGN</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">14. JES at 21R hold point</div>
-                <div class="answer">Correct answer: C</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 14, 'C')">A) Cleared for take-off, runway 21R, JES</div>
+                    <div class="option" onclick="checkAnswer(this, 14, 'C')">B) Hold position, JES</div>
+                    <div class="option" onclick="checkAnswer(this, 14, 'C')">C) Runway 21R, lining up for rolling start, JES</div>
+                    <div class="option" onclick="checkAnswer(this, 14, 'C')">D) Standby for take-off, JES</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">15. YTO requesting delay on runway 21L</div>
-                <div class="answer">Correct answer: Delay approved no longer than 10 seconds, lining up, YTO</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 15, 'A')">A) Delay approved no longer than 10 seconds, lining up, YTO</div>
+                    <div class="option" onclick="checkAnswer(this, 15, 'A')">B) Hold position indefinitely, YTO</div>
+                    <div class="option" onclick="checkAnswer(this, 15, 'A')">C) Continue taxiing, YTO</div>
+                    <div class="option" onclick="checkAnswer(this, 15, 'A')">D) Return to parking, YTO</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
                 <div class="question">16. YTW at 26L hold point</div>
-                <div class="answer">Correct answer: A</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 16, 'A')">A) Cleared for takeoff, runway 26 left, maintain runway heading, YTW</div>
+                    <div class="option" onclick="checkAnswer(this, 16, 'A')">B) Hold position, YTW</div>
+                    <div class="option" onclick="checkAnswer(this, 16, 'A')">C) Proceed to runway 26R, YTW</div>
+                    <div class="option" onclick="checkAnswer(this, 16, 'A')">D) Continue taxiing slowly, YTW</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">17. YTC at 03R hold point</div>
-                <div class="answer">Correct answer: B</div>
+                <div class="question">17. YTC at 03R hold point (second call)</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 17, 'B')">A) Cleared for take-off, runway 03R, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 17, 'B')">B) Hold position, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 17, 'B')">C) Continue to runway, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 17, 'B')">D) Return to parking, YTC</div>
+                </div>
+                <div class="feedback"></div>
             </div>
         </div>
 
@@ -184,33 +368,69 @@
             <div class="section-title">SECTION 3 — DOWNWIND CALLS</div>
             
             <div class="question-block">
-                <div class="question">18. YTX</div>
-                <div class="answer">Correct diagram: B</div>
+                <div class="question">18. YTX - Correct diagram</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 18, 'B')">A) Diagram 1</div>
+                    <div class="option" onclick="checkAnswer(this, 18, 'B')">B) Diagram 2</div>
+                    <div class="option" onclick="checkAnswer(this, 18, 'B')">C) Diagram 3</div>
+                    <div class="option" onclick="checkAnswer(this, 18, 'B')">D) Diagram 4</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">19. MZE</div>
-                <div class="answer">Correct diagram: B</div>
+                <div class="question">19. MZE - Correct diagram</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 19, 'B')">A) Diagram 1</div>
+                    <div class="option" onclick="checkAnswer(this, 19, 'B')">B) Diagram 2</div>
+                    <div class="option" onclick="checkAnswer(this, 19, 'B')">C) Diagram 3</div>
+                    <div class="option" onclick="checkAnswer(this, 19, 'B')">D) Diagram 4</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">20. TGZ</div>
-                <div class="answer">Correct diagram: [Diagram 8]</div>
+                <div class="question">20. TGZ - Correct diagram</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 20, 'C')">A) Diagram 5</div>
+                    <div class="option" onclick="checkAnswer(this, 20, 'C')">B) Diagram 6</div>
+                    <div class="option" onclick="checkAnswer(this, 20, 'C')">C) Diagram 8</div>
+                    <div class="option" onclick="checkAnswer(this, 20, 'C')">D) Diagram 9</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">21. YTN</div>
-                <div class="answer">Correct diagram: [Diagram 4]</div>
+                <div class="question">21. YTN - Correct diagram</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 21, 'B')">A) Diagram 2</div>
+                    <div class="option" onclick="checkAnswer(this, 21, 'B')">B) Diagram 4</div>
+                    <div class="option" onclick="checkAnswer(this, 21, 'B')">C) Diagram 6</div>
+                    <div class="option" onclick="checkAnswer(this, 21, 'B')">D) Diagram 8</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">22. Helicopter FTD</div>
-                <div class="answer">Correct diagram: A</div>
+                <div class="question">22. Helicopter FTD - Correct diagram</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 22, 'A')">A) Diagram 4</div>
+                    <div class="option" onclick="checkAnswer(this, 22, 'A')">B) Diagram 5</div>
+                    <div class="option" onclick="checkAnswer(this, 22, 'A')">C) Diagram 6</div>
+                    <div class="option" onclick="checkAnswer(this, 22, 'A')">D) Diagram 7</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">23. XXX</div>
-                <div class="answer">Correct diagram: B</div>
+                <div class="question">23. XXX - Correct diagram</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 23, 'B')">A) Diagram 6</div>
+                    <div class="option" onclick="checkAnswer(this, 23, 'B')">B) Diagram 7</div>
+                    <div class="option" onclick="checkAnswer(this, 23, 'B')">C) Diagram 8</div>
+                    <div class="option" onclick="checkAnswer(this, 23, 'B')">D) Diagram 9</div>
+                </div>
+                <div class="feedback"></div>
             </div>
         </div>
 
@@ -219,18 +439,36 @@
             <div class="section-title">SECTION 4 — TRAFFIC CALLS IN CIRCUIT / APPROACH</div>
             
             <div class="question-block">
-                <div class="question">24. YTC</div>
-                <div class="answer">Correct answer: B</div>
+                <div class="question">24. YTC - Correct answer</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 24, 'B')">A) Instrument approach, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 24, 'B')">B) Visual approach, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 24, 'B')">C) Standby, YTC</div>
+                    <div class="option" onclick="checkAnswer(this, 24, 'B')">D) Go around, YTC</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">25. Traffic position</div>
-                <div class="answer">Correct diagram: A</div>
+                <div class="question">25. Traffic position - Correct diagram</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 25, 'A')">A) Diagram 1</div>
+                    <div class="option" onclick="checkAnswer(this, 25, 'A')">B) Diagram 2</div>
+                    <div class="option" onclick="checkAnswer(this, 25, 'A')">C) Diagram 3</div>
+                    <div class="option" onclick="checkAnswer(this, 25, 'A')">D) Diagram 4</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">26. SZY</div>
-                <div class="answer">Correct diagram: A</div>
+                <div class="question">26. SZY - Correct diagram</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 26, 'A')">A) Diagram 1</div>
+                    <div class="option" onclick="checkAnswer(this, 26, 'A')">B) Diagram 2</div>
+                    <div class="option" onclick="checkAnswer(this, 26, 'A')">C) Diagram 3</div>
+                    <div class="option" onclick="checkAnswer(this, 26, 'A')">D) Diagram 4</div>
+                </div>
+                <div class="feedback"></div>
             </div>
         </div>
 
@@ -239,33 +477,69 @@
             <div class="section-title">SECTION 5 — RUNWAY CHANGES</div>
             
             <div class="question-block">
-                <div class="question">27. YTB on base 03L</div>
-                <div class="answer">Correct answer: Cleared touch and go, right turn for runway 03R, right circuits, YTB</div>
+                <div class="question">27. YTB on base 03L - Correct answer</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 27, 'A')">A) Cleared touch and go, right turn for runway 03R, right circuits, YTB</div>
+                    <div class="option" onclick="checkAnswer(this, 27, 'A')">B) Hold position, YTB</div>
+                    <div class="option" onclick="checkAnswer(this, 27, 'A')">C) Go around, YTB</div>
+                    <div class="option" onclick="checkAnswer(this, 27, 'A')">D) Continue to final, YTB</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">28. Diagram</div>
-                <div class="answer">Correct diagram: C</div>
+                <div class="question">28. Diagram - Correct choice</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 28, 'C')">A) Diagram A</div>
+                    <div class="option" onclick="checkAnswer(this, 28, 'C')">B) Diagram B</div>
+                    <div class="option" onclick="checkAnswer(this, 28, 'C')">C) Diagram C</div>
+                    <div class="option" onclick="checkAnswer(this, 28, 'C')">D) Diagram D</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">29. TGA requesting full stop on 03R</div>
-                <div class="answer">Correct answer: Through final for runway 03L, cleared to land, TGA</div>
+                <div class="question">29. TGA requesting full stop on 03R - Correct answer</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 29, 'A')">A) Through final for runway 03L, cleared to land, TGA</div>
+                    <div class="option" onclick="checkAnswer(this, 29, 'A')">B) Hold position, TGA</div>
+                    <div class="option" onclick="checkAnswer(this, 29, 'A')">C) Go around, TGA</div>
+                    <div class="option" onclick="checkAnswer(this, 29, 'A')">D) Continue to base, TGA</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">30. Diagram</div>
-                <div class="answer">Correct diagram: B</div>
+                <div class="question">30. Diagram - Correct choice</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 30, 'B')">A) Diagram H-8-8-1</div>
+                    <div class="option" onclick="checkAnswer(this, 30, 'B')">B) Diagram H-8-8-0</div>
+                    <div class="option" onclick="checkAnswer(this, 30, 'B')">C) Diagram H-8-8-2</div>
+                    <div class="option" onclick="checkAnswer(this, 30, 'B')">D) Diagram H-8-8-3</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">31. YTB circuits on 21L, base leg</div>
-                <div class="answer">Correct answer: When ready, right turn, right crosswind, runway 03R, YTB</div>
+                <div class="question">31. YTB circuits on 21L, base leg - Correct answer</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 31, 'A')">A) When ready, right turn, right crosswind, runway 03R, YTB</div>
+                    <div class="option" onclick="checkAnswer(this, 31, 'A')">B) Continue on base, YTB</div>
+                    <div class="option" onclick="checkAnswer(this, 31, 'A')">C) Go around, YTB</div>
+                    <div class="option" onclick="checkAnswer(this, 31, 'A')">D) Hold position, YTB</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">32. Diagram</div>
-                <div class="answer">Correct diagram: B</div>
+                <div class="question">32. Diagram - Correct choice</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 32, 'B')">A) Diagram showing left turn</div>
+                    <div class="option" onclick="checkAnswer(this, 32, 'B')">B) Diagram showing right crosswind to 03R</div>
+                    <div class="option" onclick="checkAnswer(this, 32, 'B')">C) Diagram showing downwind</div>
+                    <div class="option" onclick="checkAnswer(this, 32, 'B')">D) Diagram showing final</div>
+                </div>
+                <div class="feedback"></div>
             </div>
         </div>
 
@@ -274,98 +548,36 @@
             <div class="section-title">SECTION 6 — APPROACH INSTRUCTIONS</div>
             
             <div class="question-block">
-                <div class="question">33. YTW inbound, duty runway 21</div>
-                <div class="answer">Correct answer: D</div>
+                <div class="question">33. YTW inbound, duty runway 21 - Correct answer</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 33, 'D')">A) Direct final, YTW</div>
+                    <div class="option" onclick="checkAnswer(this, 33, 'D')">B) Mid downwind, YTW</div>
+                    <div class="option" onclick="checkAnswer(this, 33, 'D')">C) Direct downwind, YTW</div>
+                    <div class="option" onclick="checkAnswer(this, 33, 'D')">D) Cleared visual approach, direct right base, YTW</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">34. Diagram</div>
-                <div class="answer">Correct diagram: D</div>
+                <div class="question">34. Diagram - Correct choice</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 34, 'D')">A) Diagram with left base</div>
+                    <div class="option" onclick="checkAnswer(this, 34, 'D')">B) Diagram with downwind</div>
+                    <div class="option" onclick="checkAnswer(this, 34, 'D')">C) Diagram with final</div>
+                    <div class="option" onclick="checkAnswer(this, 34, 'D')">D) Diagram with direct right base</div>
+                </div>
+                <div class="feedback"></div>
             </div>
 
             <div class="question-block">
-                <div class="question">35. YTI joining base for 03L</div>
-                <div class="answer">Correct answer: B</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">36. Diagram</div>
-                <div class="answer">Correct diagram: [Diagram with mid‑downwind join]</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">37. YTK inbound from Outer Harbor, duty runway 21</div>
-                <div class="answer">Correct answer: Follow the Tobago, mid downwind runway 21R, maintain 1500, YTK</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">38. Diagram</div>
-                <div class="answer">Correct diagram: [Diagram 8]</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">39. JVS inbound from Outer Harbor</div>
-                <div class="answer">Correct answer: Maintain 1500, direct downwind runway 26R, JVS</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">40. Diagram</div>
-                <div class="answer">Correct diagram: [Diagram 2]</div>
-            </div>
-        </div>
-
-        <!-- SECTION 7 -->
-        <div class="section">
-            <div class="section-title">SECTION 7 — OTHER CALLS</div>
-            
-            <div class="question-block">
-                <div class="question">41. TAN inbound 03L</div>
-                <div class="answer">Correct answer: Report wide left base, TAN</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">42. KTB downwind 21R</div>
-                <div class="answer">Correct answer: Close base, runway 21 right, KTB</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">43. KTB downwind 21R</div>
-                <div class="answer">Correct answer: Report ready to turn base, KTB</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">44. BEG instructed to continue downwind</div>
-                <div class="answer">Correct answer: Early base turn, BEG</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">45. TGX taxiing</div>
-                <div class="answer">Correct answer: On taxiway B, TGX</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">46. YTQ outbound to training area</div>
-                <div class="answer">Correct answer: YTQ, maintaining 1500</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">47. YTB inbound requesting circuits</div>
-                <div class="answer">Correct answer: YTB, 21 left</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">48. YTF ready for Western training area</div>
-                <div class="answer">Correct answer: YTF, wilco</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">49. YTO reported Outer Harbor inbound</div>
-                <div class="answer">Correct answer: YTO, 1500</div>
-            </div>
-
-            <div class="question-block">
-                <div class="question">50. JAZ departing circuit for training area</div>
-                <div class="answer">Correct answer: JAZ, negative traffic in sight</div>
+                <div class="question">35. YTI joining base for 03L - Correct answer</div>
+                <div class="options">
+                    <div class="option" onclick="checkAnswer(this, 35, 'B')">A) Cleared visual approach, number 1, YTI</div>
+                    <div class="option" onclick="checkAnswer(this, 35, 'B')">B) Cleared visual approach, number 2, YTI</div>
+                    <div class="option" onclick="checkAnswer(this, 35, 'B')">C) Cleared visual approach, number 3, YTI</div>
+                    <div class="option" onclick="checkAnswer(this, 35, 'B')">D) Hold position, YTI</div>
+                </div>
+                <div class="feedback"></div>
             </div>
         </div>
 
@@ -373,5 +585,57 @@
             <p>&copy; 2024 RT-list-3 Radio Telephony Training Quiz | All rights reserved</p>
         </footer>
     </div>
+
+    <script>
+        let scores = {};
+
+        function checkAnswer(element, questionNum, correctAnswer) {
+            const parentBlock = element.parentElement.parentElement;
+            const options = parentBlock.querySelectorAll('.option');
+            const feedback = parentBlock.querySelector('.feedback');
+            const selectedAnswer = element.textContent.charAt(0);
+
+            // Disable all options after one is selected
+            options.forEach(opt => opt.classList.add('disabled'));
+
+            if (selectedAnswer === correctAnswer) {
+                element.classList.add('correct');
+                feedback.textContent = '✓ Correct!';
+                feedback.classList.add('correct-msg', 'show');
+                scores[questionNum] = true;
+            } else {
+                element.classList.add('incorrect');
+                feedback.textContent = `✗ Incorrect! The correct answer is ${correctAnswer}.`;
+                feedback.classList.add('incorrect-msg', 'show');
+                scores[questionNum] = false;
+                
+                // Also highlight the correct answer
+                options.forEach(opt => {
+                    if (opt.textContent.charAt(0) === correctAnswer) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+
+            updateScore();
+        }
+
+        function updateScore() {
+            const correct = Object.values(scores).filter(v => v === true).length;
+            document.getElementById('score').textContent = correct;
+        }
+
+        function resetQuiz() {
+            scores = {};
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect', 'disabled');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.textContent = '';
+                fb.classList.remove('show', 'correct-msg', 'incorrect-msg');
+            });
+            document.getElementById('score').textContent = '0';
+        }
+    </script>
 </body>
 </html>
